@@ -1,0 +1,102 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    container_name: discord_db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-salamat}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-salamat123}
+      POSTGRES_DB: ${POSTGRES_DB:-discord_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - discord-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-salamat}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  auth-service:
+    build: ./backend/auth-micorserivices
+    container_name: discord_auth
+    ports:
+      - "8000:8000"
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-salamat}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-salamat123}
+      - POSTGRES_DB=${POSTGRES_DB:-discord_db}
+      - POSTGRES_PORT=5432
+      - SECRET_KEY=${SECRET_KEY:-your_super_secret_key_change_in_production}
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-salamat}:${POSTGRES_PASSWORD:-salamat123}@db:5432/${POSTGRES_DB:-discord_db}
+      - CLIENT_GOOGLE_ID=${CLIENT_GOOGLE_ID}
+      - CLIENT_GOOGLE_SECRET=${CLIENT_GOOGLE_SECRET}
+      - GOOGLE_REDIRECT_URI=${GOOGLE_REDIRECT_URI}
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASSWORD=${SMTP_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - discord-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/test"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  chat-service:
+    build: ./backend/chat-microservices
+    container_name: discord_chat
+    ports:
+      - "8001:8001"
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-salamat}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-salamat123}
+      - POSTGRES_DB=${POSTGRES_DB:-discord_db}
+      - POSTGRES_PORT=5432
+    depends_on:
+      - db
+    networks:
+      - discord-net
+
+  video-service:
+    build: ./backend/video-microservices
+    container_name: discord_video
+    ports:
+      - "8002:8002"
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-salamat}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-salamat123}
+      - POSTGRES_DB=${POSTGRES_DB:-discord_db}
+      - POSTGRES_PORT=5432
+    depends_on:
+      - db
+    networks:
+      - discord-net
+
+  frontend:
+    build:
+      context: ./frontend/salamat_project
+      dockerfile: Dockerfile
+    container_name: discord_frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - auth-service
+    networks:
+      - discord-net
+
+volumes:
+  postgres_data:
+
+networks:
+  discord-net:
+    driver: bridge

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Google OAuth Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        pre {
+            margin-top: 20px;
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 6px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Google OAuth (FastAPI)</h1>
+
+<button onclick="loginWithGoogle()">Login with Google</button>
+
+<h3>Result:</h3>
+<pre id="result">—</pre>
+
+<script>
+    function loginWithGoogle() {
+        // ВАЖНО: не fetch, а редирект
+        window.location.href = "http://localhost:8000/auth/google/login";
+    }
+
+    // Если backend редиректит обратно с JSON (не рекомендуется, но возможно),
+    // можно попытаться прочитать token из URL
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("access_token")) {
+        document.getElementById("result").textContent =
+            params.get("access_token");
+        localStorage.setItem("access_token", params.get("access_token"));
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+  color: #e0e0e0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ГЛОБАЛЬНЫЕ СТИЛИ КНОПОК */
+button {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 14px;
+  background: linear-gradient(135deg, #5865f2 0%, #4752c4 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(88, 101, 242, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(88, 101, 242, 0.5);
+  background: linear-gradient(135deg, #6d77ff 0%, #5860d8 100%);
+}
+
+button:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 8px rgba(88, 101, 242, 0.3);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ВТОРИЧНЫЕ КНОПКИ */
+button.secondary {
+  background: linear-gradient(135deg, #36393f 0%, #2c2f33 100%);
+  color: #dbdee1;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+button.secondary:hover {
+  background: linear-gradient(135deg, #40444b 0%, #36393f 100%);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* ОПАСНЫЕ КНОПКИ */
+button.danger {
+  background: linear-gradient(135deg, #f04747 0%, #c23c3c 100%);
+  box-shadow: 0 4px 15px rgba(240, 71, 71, 0.3);
+}
+
+button.danger:hover {
+  background: linear-gradient(135deg, #ff5555 0%, #d84242 100%);
+  box-shadow: 0 8px 25px rgba(240, 71, 71, 0.5);
+}
+
+/* УСПЕШНЫЕ КНОПКИ */
+button.success {
+  background: linear-gradient(135deg, #43b581 0%, #3aa55d 100%);
+  box-shadow: 0 4px 15px rgba(67, 181, 129, 0.3);
+}
+
+button.success:hover {
+  background: linear-gradient(135deg, #4fc26f 0%, #43b581 100%);
+  box-shadow: 0 8px 25px rgba(67, 181, 129, 0.5);
+}
+
+/* СКРОЛБАР */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5865f2;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6d77ff;
+}
+
+/* ИНПУТЫ */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px;
+  color: #e0e0e0;
+  font-family: inherit;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #5865f2;
+  box-shadow: 0 0 10px rgba(88, 101, 242, 0.2);
+  outline: none;
+}
+
+/* ПЛЕЙСХОЛДЕРЫ */
+input::placeholder,
+textarea::placeholder {
+  color: rgba(224, 224, 224, 0.5);
+}
+
+/* УТИЛИТЫ */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #5865f2, #43b581);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* АНИМАЦИИ */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
